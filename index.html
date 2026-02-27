@@ -1,0 +1,70 @@
+<?php
+include 'connect.php';
+
+if(isset($_POST['submit'])){
+    $name = $_POST['name'];
+    $subject = $_POST['subject'];
+    $hours = $_POST['hours'];
+    $date = date('Y-m-d');
+
+    $sql = "INSERT INTO logs (name, subject, hours, log_date) VALUES ('$name', '$subject', '$hours', '$date')";
+    $conn->query($sql);
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Study Log</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+        }
+
+        h1 {
+            color: red;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Hello</h1>
+
+</body>
+</html>
+</head>
+<body>
+    <h2>Daily Study Log</h2>
+    <form method="post">
+        Name: <input type="text" name="name" required><br><br>
+        Subject: <input type="text" name="subject" required><br><br>
+        Hours: <input type="number" name="hours" required><br><br>
+        <input type="submit" name="submit" value="Add Log">
+    </form>
+
+    <h3>All Study Logs:</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Hours</th>
+            <th>Date</th>
+        </tr>
+        <?php
+        $result = $conn->query("SELECT * FROM logs");
+        while($row = $result->fetch_assoc()){
+            echo "<tr>
+                    <td>{$row['id']}</td>
+                    <td>{$row['name']}</td>
+                    <td>{$row['subject']}</td>
+                    <td>{$row['hours']}</td>
+                    <td>{$row['log_date']}</td>
+                  </tr>";
+        }
+        ?>
+    </table>
+</body>
+</html>
